@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Edit Placement Drive</h3>
+
+                <form method="POST" action="{{ url_for('company.edit_drive', drive_id=drive.id) }}">
+                    <div class="mb-3">
+                        <label for="job_title" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="job_title" name="job_title"
+                            value="{{ drive.job_title }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="job_description" class="form-label">Job Description</label>
+                        <textarea class="form-control" id="job_description" name="job_description" rows="4"
+                            required>{{ drive.job_description }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="eligibility" class="form-label">Eligibility Criteria</label>
+                        <input type="text" class="form-control" id="eligibility" name="eligibility"
+                            value="{{ drive.eligibility }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deadline" class="form-label">Application Deadline</label>
+                        <!-- Need to format datetime-local input properly if we prefill, skipping precise prefill or use jinja custom filter, generic default will suffice or text fallback. -->
+                        <input type="datetime-local" class="form-control" id="deadline" name="deadline"
+                            value="{{ drive.deadline.strftime('%Y-%m-%dT%H:%M') }}" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Update Drive</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

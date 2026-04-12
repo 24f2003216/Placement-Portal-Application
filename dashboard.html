@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row text-center mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <p class="card-text fs-3">{{ total_students }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Companies</h5>
+                <p class="card-text fs-3">{{ total_companies }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Drives</h5>
+                <p class="card-text fs-3">{{ total_drives }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Applications</h5>
+                <p class="card-text fs-3">{{ total_applications }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card border-danger">
+            <div class="card-body text-center">
+                <h5>Pending Company Approvals</h5>
+                <p class="fs-4">{{ pending_companies }}</p>
+                <a href="{{ url_for('admin.companies') }}" class="btn btn-outline-danger btn-sm">Manage Companies</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card border-danger">
+            <div class="card-body text-center">
+                <h5>Pending Drive Approvals</h5>
+                <p class="fs-4">{{ pending_drives }}</p>
+                <a href="{{ url_for('admin.drives') }}" class="btn btn-outline-danger btn-sm">Manage Drives</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

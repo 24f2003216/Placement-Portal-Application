@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Update Profile</h3>
+
+                <form method="POST" action="{{ url_for('student.profile') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ student.name }}"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact" class="form-label">Contact / Email</label>
+                        <input type="text" class="form-control" id="contact" name="contact"
+                            value="{{ student.contact }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Current Resume</label>
+                        {% if student.resume_filename %}
+                        <a href="/static/uploads/{{ student.resume_filename }}" target="_blank"
+                            class="btn btn-sm btn-info mb-2">View Resume</a>
+                        {% else %}
+                        <span class="text-danger">No resume uploaded. You must upload a resume to apply for
+                            drives.</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="resume" class="form-label">Upload New Resume (PDF preferred)</label>
+                        <input class="form-control" type="file" id="resume" name="resume" accept="application/pdf">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

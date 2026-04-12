@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Manage Companies</h2>
+
+<form class="d-flex mb-4" method="GET" action="{{ url_for('admin.companies') }}">
+    <input class="form-control me-2" type="search" name="search" placeholder="Search companies by name"
+        aria-label="Search">
+    <button class="btn btn-outline-success" type="submit">Search</button>
+</form>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>HR Contact</th>
+            <th>Website</th>
+            <th>Status</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for comp in companies %}
+
+        {% set approved = comp.user.is_approved %}
+        {% set active = comp.user.is_active %}
+
+        <tr>
+            <td>{{ comp.id }}</td>
+            <td>{{ comp.name }}</td>
+            <td>{{ comp.hr_contact }}</td>
+            <td>{{ comp.website }}</td>
+
+            <td>
+                {% if approved %}
+                    <span class="badge bg-success">Approved</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </td>
+
+            <td>
+                {% if active %}
+                    <span class="badge bg-primary">Active</span>
+                {% else %}
+                    <span class="badge bg-danger">Blacklisted</span>
+                {% endif %}
+            </td>
+
+            <td>
+
+                {% if not approved %}
+
+                    <a href="{{ url_for('admin.approve_company', user_id=comp.user.id) }}"
+                        class="btn btn-sm btn-success">Approve</a>
+
+                    <a href="{{ url_for('admin.reject_company', user_id=comp.user.id) }}"
+                        class="btn btn-sm btn-danger">Reject</a>
+
+                {% else %}
+
+                    <a href="{{ url_for('admin.toggle_company_status', user_id=comp.user.id) }}"
+                        class="btn btn-sm btn-{{ 'warning' if active else 'info' }}">
+                        {{ 'Blacklist' if active else 'Activate' }}
+                    </a>
+
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+        {% if companies|length == 0 %}
+        <tr>
+            <td colspan="7" class="text-center">No companies found.</td>
+        </tr>
+        {% endif %}
+
+    </tbody>
+</table>
+{% endblock %}

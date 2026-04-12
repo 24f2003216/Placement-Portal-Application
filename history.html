@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Application History</h2>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Date Applied</th>
+            <th>Deadline</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.drive.company.name }}</td>
+            <td>{{ app.drive.job_title }}</td>
+            <td>{{ app.date_applied.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ app.drive.deadline.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+                {% if app.status == 'Applied' %}
+                <span class="badge bg-secondary">Applied</span>
+                {% elif app.status == 'Shortlisted' %}
+                <span class="badge bg-primary">Shortlisted</span>
+                {% elif app.status == 'Selected' %}
+                <span class="badge bg-success">Selected</span>
+                {% elif app.status == 'Rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="text-center">No applications history found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

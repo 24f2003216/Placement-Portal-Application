@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-4">
+    <h2>Applicants for: {{ drive.job_title }}</h2>
+    <a href="{{ url_for('company.dashboard') }}" class="btn btn-sm btn-outline-secondary">&larr; Back to Dashboard</a>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Date Applied</th>
+            <th>Resume</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.student.name }}</td>
+            <td>{{ app.student.contact }}</td>
+            <td>{{ app.date_applied.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+                {% if app.student.resume_filename %}
+                <a href="/static/uploads/{{ app.student.resume_filename }}" target="_blank"
+                    class="btn btn-sm btn-info">View Resume</a>
+                {% else %}
+                Not Provided
+                {% endif %}
+            </td>
+            <td>
+                {% if app.status == 'Applied' %}
+                <span class="badge bg-secondary">Applied</span>
+                {% elif app.status == 'Shortlisted' %}
+                <span class="badge bg-primary">Shortlisted</span>
+                {% elif app.status == 'Selected' %}
+                <span class="badge bg-success">Selected</span>
+                {% elif app.status == 'Rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-dark dropdown-toggle" type="button" id="dropdownMenuButton1"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        Update Status
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                        <li><a class="dropdown-item"
+                                href="{{ url_for('company.update_application', app_id=app.id, status='Shortlisted') }}">Shortlist</a>
+                        </li>
+                        <li><a class="dropdown-item"
+                                href="{{ url_for('company.update_application', app_id=app.id, status='Selected') }}">Select</a>
+                        </li>
+                        <li><a class="dropdown-item"
+                                href="{{ url_for('company.update_application', app_id=app.id, status='Rejected') }}">Reject</a>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="text-center">No applications yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
